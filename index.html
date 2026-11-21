@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX SERVERS — Servidores Discord & Bots Profissionais</title>
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --card: #14141c;
+      --border: #252533;
+      --red: #e63946;
+      --red-dark: #b82531;
+      --green: #2ecc71;
+      --text: #f1f1f5;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 8%; border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; background: rgba(11, 11, 15, 0.92); backdrop-filter: blur(8px); z-index: 100;
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; }
+    .logo span { color: var(--red); }
+    .nav-links { display: flex; gap: 24px; align-items: center; font-size: 0.95rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-block; padding: 12px 24px; border-radius: 8px;
+      font-weight: 700; transition: 0.2s; cursor: pointer; border: none;
+    }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: var(--red-dark); transform: translateY(-2px); }
+    .btn-outline { border: 1px solid var(--border); background: var(--card); color: var(--text); }
+    .btn-outline:hover { border-color: var(--red); }
+
+    .hero {
+      text-align: center; padding: 90px 8% 70px;
+      background: radial-gradient(circle at top, rgba(230, 57, 70, 0.16), transparent 60%);
+    }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(230, 57, 70, 0.15); color: var(--red);
+      font-size: 0.85rem; font-weight: 700; margin-bottom: 18px; border: 1px solid rgba(230, 57, 70, 0.35);
+    }
+    .hero h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); font-weight: 900; line-height: 1.15; margin-bottom: 18px; }
+    .hero h1 span { color: var(--red); }
+    .hero p { max-width: 650px; margin: 0 auto 32px; color: var(--muted); font-size: 1.1rem; }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    section { padding: 70px 8%; max-width: 1200px; margin: 0 auto; }
+    .section-title { text-align: center; margin-bottom: 45px; }
+    .section-title h2 { font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
+    .section-title p { color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 26px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 32px; position: relative; transition: 0.25s;
+    }
+    .card:hover { border-color: var(--red); transform: translateY(-4px); }
+    .card.featured { border-color: var(--red); box-shadow: 0 0 30px rgba(230, 57, 70, 0.12); }
+    .tag-popular {
+      position: absolute; top: -13px; right: 24px; background: var(--red);
+      color: #fff; font-size: 0.75rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+    }
+    .price { font-size: 2.6rem; font-weight: 900; margin: 14px 0; }
+    .price small { font-size: 1rem; color: var(--muted); font-weight: 500; }
+    .features { list-style: none; margin: 22px 0 28px; }
+    .features li { padding: 8px 0; color: #d1d5db; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.95rem; }
+    .features li::before { content: "✔ "; color: var(--green); font-weight: bold; }
+
+    .step-num {
+      width: 38px; height: 38px; border-radius: 10px; background: rgba(230, 57, 70, 0.15);
+      color: var(--red); font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+    }
+    .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .card p.desc { color: var(--muted); font-size: 0.95rem; }
+
+    .pay-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 30px; text-align: center;
+    }
+    .pay-methods { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+    .pay-pill {
+      background: #1c1c27; border: 1px solid var(--border); padding: 12px 22px;
+      border-radius: 10px; font-weight: 700;
+    }
+
+    footer {
+      text-align: center; padding: 35px 8%; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.9rem; margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">👑 APEX <span>SERVERS</span></div>
+    <nav class="nav-links">
+      <a href="#planos">Preços</a>
+      <a href="#como-funciona">Como Funciona</a>
+      <a href="#pagamentos">Pagamentos</a>
+      <a href="https://discord.gg/EgAwua3CeB" target="_blank" class="btn btn-red">Entrar no Discord</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="badge">⚡ ENTREGA RÁPIDA • GARANTIA RISCO ZERO</div>
+    <h1>Servidores Discord & Bots <span>Automatizados</span> de Alto Nível</h1>
+    <p>Montamos o teu servidor do zero (FiveM, Facções, Lojas ou Comunidades) ou alugamos o Bot Exclusivo APEX com painel completo de gestão e tickets.</p>
+    <div class="hero-btns">
+      <a href="#planos" class="btn btn-red">Ver Planos e Preços</a>
+      <a href="https://discord.gg/EgAwua3CeB" target="_blank" class="btn btn-outline">Abrir Ticket no Discord</a>
+    </div>
+  </section>
+
+  <section id="planos">
+    <div class="section-title">
+      <h2>Planos & Serviços Oficiais</h2>
+      <p>Preços transparentes, entrega imediata e suporte dedicado.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>🏰 Servidor Discord Completo</h3>
+        <div class="price">2€ <small>/ pagamento único</small></div>
+        <p class="desc">Ideal para Facções de FiveM, Lojas, Equipas e Comunidades.</p>
+        <ul class="features">
+          <li>Construção 100% personalizada do zero</li>
+          <li>Hierarquia de cargos com cores e permissões</li>
+          <li>Canais organizados, regras e painéis prontos</li>
+          <li><strong>Garantia Risco Zero:</strong> só pagas se gostares</li>
+          <li>Transferência imediata da Posse Total (Coroa)</li>
+        </ul>
+        <a href="https://discord.gg/EgAwua3CeB" target="_blank" class="btn btn-outline" style="width:100%; text-align:center;">Encomendar por 2€</a>
+      </div>
+
+      <div class="card featured">
+        <div class="tag-popular">MAIS PROCURADO</div>
+        <h3>🤖 Bot Exclusivo APEX</h3>
+        <div class="price">5€ <small>/ mês (+ 3 dias tolerância)</small></div>
+        <p class="desc">Automação total no teu servidor com ativação imediata por chave.</p>
+        <ul class="features">
+          <li>Criação automática de servidores com 1 comando</li>
+          <li>Tickets avançados com 11 botões de Staff e logs</li>
+          <li>Contadores de membros/clientes ao vivo no topo</li>
+          <li>Recrutamento por formulário, Auto-Role e Moderação</li>
+          <li>Avisos automáticos e suporte técnico 24/7</li>
+        </ul>
+        <a href="https://discord.gg/EgAwua3CeB" target="_blank" class="btn btn-red" style="width:100%; text-align:center;">Alugar Bot por 5€/mês</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona">
+    <div class="section-title">
+      <h2>Como Encomendar em 3 Passos</h2>
+      <p>Processo simples, rápido e sem complicações.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="step-num">1</div>
+        <h3>Entra no Nosso Discord</h3>
+        <p class="desc">Acede ao servidor oficial da APEX SERVERS e abre um ticket na categoria pretendida.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">2</div>
+        <h3>Diz o Que Precisas</h3>
+        <p class="desc">Escolhe o tema do servidor (2€) ou pede a tua chave mensal do Bot APEX (5€/mês).</p>
+      </div>
+      <div class="card">
+        <div class="step-num">3</div>
+        <h3>Entrega & Posse Total</h3>
+        <p class="desc">Aprovas o servidor antes de pagar e recebes a coroa de dono ou a tua chave na hora.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pagamentos">
+    <div class="pay-box">
+      <h2>💳 Métodos de Pagamento Aceites</h2>
+      <p style="color: var(--muted); margin-top: 8px;">Pagamento seguro e ativação imediata após envio do comprovativo no ticket.</p>
+      <div class="pay-methods">
+        <div class="pay-pill">📱 MBWay (Portugal)</div>
+        <div class="pay-pill">🅿️ PayPal</div>
+        <div class="pay-pill">💎 Server Boosts (Benefícios VIP)</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <strong>APEX SERVERS</strong> • Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>
