@@ -31,10 +31,12 @@
 
     .btn {
       display: inline-block; padding: 12px 24px; border-radius: 8px;
-      font-weight: 700; transition: 0.2s; cursor: pointer; border: none;
+      font-weight: 700; transition: 0.2s; cursor: pointer; border: none; font-size: 0.95rem;
     }
     .btn-red { background: var(--red); color: #fff; }
     .btn-red:hover { background: var(--red-dark); transform: translateY(-2px); }
+    .btn-green { background: var(--green); color: #081c10; }
+    .btn-green:hover { filter: brightness(1.08); transform: translateY(-2px); }
     .btn-outline { border: 1px solid var(--border); background: var(--card); color: var(--text); }
     .btn-outline:hover { border-color: var(--red); }
 
@@ -83,14 +85,28 @@
     .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
     .card p.desc { color: var(--muted); font-size: 0.95rem; }
 
-    .pay-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 30px; text-align: center;
+    /* MODAL CHECKOUT */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(5px); z-index: 999; align-items: center; justify-content: center; padding: 20px;
     }
-    .pay-methods { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
-    .pay-pill {
-      background: #1c1c27; border: 1px solid var(--border); padding: 12px 22px;
-      border-radius: 10px; font-weight: 700;
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #14141c; border: 1px solid var(--red); border-radius: 16px;
+      max-width: 480px; width: 100%; padding: 28px; position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 18px; background: none; border: none;
+      color: var(--muted); font-size: 1.4rem; cursor: pointer;
+    }
+    .pay-item {
+      background: #0d0d13; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .copy-mini {
+      background: var(--red); color: #fff; border: none; padding: 7px 12px;
+      border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 0.8rem;
     }
 
     footer {
@@ -106,8 +122,7 @@
     <nav class="nav-links">
       <a href="#planos">Preços</a>
       <a href="#como-funciona">Como Funciona</a>
-      <a href="#pagamentos">Pagamentos</a>
-      <a href="https://discord.gg/EgAwua3CeB" target="_blank" class="btn btn-red">Entrar no Discord</a>
+      <a href="SEU_LINK_DISCORD_AQUI" target="_blank" class="btn btn-red">Entrar no Discord</a>
     </nav>
   </header>
 
@@ -116,15 +131,15 @@
     <h1>Servidores Discord & Bots <span>Automatizados</span> de Alto Nível</h1>
     <p>Montamos o teu servidor do zero (FiveM, Facções, Lojas ou Comunidades) ou alugamos o Bot Exclusivo APEX com painel completo de gestão e tickets.</p>
     <div class="hero-btns">
-      <a href="#planos" class="btn btn-red">Ver Planos e Preços</a>
-      <a href="https://discord.gg/EgAwua3CeB" target="_blank" class="btn btn-outline">Abrir Ticket no Discord</a>
+      <a href="#planos" class="btn btn-red">Comprar Agora</a>
+      <a href="SEU_LINK_DISCORD_AQUI" target="_blank" class="btn btn-outline">Abrir Ticket no Discord</a>
     </div>
   </section>
 
   <section id="planos">
     <div class="section-title">
       <h2>Planos & Serviços Oficiais</h2>
-      <p>Preços transparentes, entrega imediata e suporte dedicado.</p>
+      <p>Clica num plano para pagar diretamente pelo site via MBWay, PayPal ou Link Direto.</p>
     </div>
 
     <div class="grid-2">
@@ -139,7 +154,7 @@
           <li><strong>Garantia Risco Zero:</strong> só pagas se gostares</li>
           <li>Transferência imediata da Posse Total (Coroa)</li>
         </ul>
-        <a href="https://discord.gg/EgAwua3CeB" target="_blank" class="btn btn-outline" style="width:100%; text-align:center;">Encomendar por 2€</a>
+        <button onclick="abrirCheckout('Servidor Discord Completo', '2€', 'LINK_PAGAMENTO_2EUR')" class="btn btn-outline" style="width:100%;">💳 Pagar 2€ Agora</button>
       </div>
 
       <div class="card featured">
@@ -154,50 +169,99 @@
           <li>Recrutamento por formulário, Auto-Role e Moderação</li>
           <li>Avisos automáticos e suporte técnico 24/7</li>
         </ul>
-        <a href="https://discord.gg/EgAwua3CeB" target="_blank" class="btn btn-red" style="width:100%; text-align:center;">Alugar Bot por 5€/mês</a>
+        <button onclick="abrirCheckout('Bot Exclusivo APEX (30 Dias)', '5€', 'LINK_PAGAMENTO_5EUR')" class="btn btn-red" style="width:100%;">💳 Pagar 5€/mês Agora</button>
       </div>
     </div>
   </section>
 
   <section id="como-funciona">
     <div class="section-title">
-      <h2>Como Encomendar em 3 Passos</h2>
-      <p>Processo simples, rápido e sem complicações.</p>
+      <h2>Como Funciona em 3 Passos</h2>
+      <p>Compra rápida e entrega imediata.</p>
     </div>
     <div class="grid-3">
       <div class="card">
         <div class="step-num">1</div>
-        <h3>Entra no Nosso Discord</h3>
-        <p class="desc">Acede ao servidor oficial da APEX SERVERS e abre um ticket na categoria pretendida.</p>
+        <h3>Escolhe & Paga no Site</h3>
+        <p class="desc">Seleciona o plano de 2€ ou 5€/mês e efetua o pagamento por MBWay, PayPal ou Cartão.</p>
       </div>
       <div class="card">
         <div class="step-num">2</div>
-        <h3>Diz o Que Precisas</h3>
-        <p class="desc">Escolhe o tema do servidor (2€) ou pede a tua chave mensal do Bot APEX (5€/mês).</p>
+        <h3>Envia o Comprovativo</h3>
+        <p class="desc">Entra no nosso Discord e cola o print do pagamento no ticket de compras.</p>
       </div>
       <div class="card">
         <div class="step-num">3</div>
-        <h3>Entrega & Posse Total</h3>
-        <p class="desc">Aprovas o servidor antes de pagar e recebes a coroa de dono ou a tua chave na hora.</p>
+        <h3>Recebe na Hora</h3>
+        <p class="desc">Recebes imediatamente a posse do teu servidor ou a tua chave de ativação mensal.</p>
       </div>
     </div>
   </section>
 
-  <section id="pagamentos">
-    <div class="pay-box">
-      <h2>💳 Métodos de Pagamento Aceites</h2>
-      <p style="color: var(--muted); margin-top: 8px;">Pagamento seguro e ativação imediata após envio do comprovativo no ticket.</p>
-      <div class="pay-methods">
-        <div class="pay-pill">📱 MBWay (Portugal)</div>
-        <div class="pay-pill">🅿️ PayPal</div>
-        <div class="pay-pill">💎 Server Boosts (Benefícios VIP)</div>
+  <!-- JANELA DE PAGAMENTO NO SITE -->
+  <div class="modal-bg" id="checkoutModal">
+    <div class="modal">
+      <button class="modal-close" onclick="fecharCheckout()">✕</button>
+      <h2 id="modalTitulo" style="font-size:1.35rem;">Finalizar Compra</h2>
+      <p style="color:var(--muted); font-size:0.92rem; margin-top:4px;">Total a pagar: <strong id="modalPreco" style="color:var(--green); font-size:1.1rem;"></strong></p>
+
+      <div id="boxLinkDireto" style="margin-top:16px;">
+        <a id="btnLinkExterno" href="#" target="_blank" class="btn btn-green" style="width:100%; text-align:center;">⚡ Pagar Online com 1 Clique</a>
       </div>
+
+      <div class="pay-item">
+        <div>
+          <div style="font-size:0.8rem; color:var(--muted);">📱 MBWay (Portugal)</div>
+          <strong style="font-family:monospace; font-size:1rem;">913 117 405</strong>
+        </div>
+        <button class="copy-mini" onclick="copiar('913117405', this)">Copiar</button>
+      </div>
+
+      <div class="pay-item">
+        <div>
+          <div style="font-size:0.8rem; color:var(--muted);">🅿️ PayPal (Amigos e Familiares)</div>
+          <strong style="font-family:monospace; font-size:0.88rem;">lourenco.miguel.veiga@gmail.com</strong>
+        </div>
+        <button class="copy-mini" onclick="copiar('lourenco.miguel.veiga@gmail.com', this)">Copiar</button>
+      </div>
+
+      <p style="color:var(--muted); font-size:0.85rem; margin-top:16px; text-align:center;">
+        Após pagares, entra no Discord e envia o comprovativo no ticket para receberes na hora:
+      </p>
+      <a href="SEU_LINK_DISCORD_AQUI" target="_blank" class="btn btn-red" style="width:100%; text-align:center; margin-top:10px;">🎫 Enviar Comprovativo no Discord</a>
     </div>
-  </section>
+  </div>
 
   <footer>
     <p>© 2026 <strong>APEX SERVERS</strong> • Todos os direitos reservados.</p>
   </footer>
 
+  <script>
+    function abrirCheckout(produto, preco, linkPagamento) {
+      document.getElementById('modalTitulo').innerText = produto;
+      document.getElementById('modalPreco').innerText = preco;
+      const boxLink = document.getElementById('boxLinkDireto');
+      const btnLink = document.getElementById('btnLinkExterno');
+      if (linkPagamento && linkPagamento.startsWith('http')) {
+        btnLink.href = linkPagamento;
+        boxLink.style.display = 'block';
+      } else {
+        boxLink.style.display = 'none';
+      }
+      document.getElementById('checkoutModal').classList.add('open');
+    }
+
+    function fecharCheckout() {
+      document.getElementById('checkoutModal').classList.remove('open');
+    }
+
+    function copiar(texto, btn) {
+      navigator.clipboard.writeText(texto);
+      const orig = btn.innerText;
+      btn.innerText = 'Copiado!';
+      btn.style.background = '#2ecc71';
+      setTimeout(() => { btn.innerText = orig; btn.style.background = ''; }, 1800);
+    }
+  </script>
 </body>
 </html>
